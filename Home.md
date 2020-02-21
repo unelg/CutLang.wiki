@@ -28,14 +28,6 @@ Current ADL syntax is capable of describing the majority of generic event proces
 
 ## Reference paper
 If you use CutLang in your work, you can cite it using:
- title={CutLang: A Particle Physics Analysis Description Language and Runtime Interpreter},
-   volume={233},
-   ISSN={0010-4655},
-   url={http://dx.doi.org/10.1016/j.cpc.2018.06.023},
-   DOI={10.1016/j.cpc.2018.06.023},
-   journal={Computer Physics Communications},
-   publisher={Elsevier BV},
-   author={Ünel, Gökhan and Sekmen, Sezen},
-   year={2018},
-   month={Dec},
-   pages={215–236}
+*  CutLang: A Particle Physics Analysis Description Language and Runtime Interpreter,
+*  G. Unel and S.Sekmen,
+*  Computer Physics Communications, volume 233, P215-236, 2018.   
