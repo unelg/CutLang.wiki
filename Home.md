@@ -23,7 +23,10 @@ Current ADL syntax is capable of describing the majority of generic event proces
 
 ## CutLang Tutorial
 A recent user manual can be found here: [User Manual V2](https://zenodo.org/record/3672130#.Xk-uQC2ZNSA).
--- to be written--
+
+A recent dedicated school on CutLang bases analyses can be found here: [indico page](https://indico.cern.ch/event/877623/overview).
+
+-- more to be written--
 
 
 ## Example analyses
