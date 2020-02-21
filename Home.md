@@ -25,9 +25,11 @@ Current ADL syntax is capable of describing the majority of generic event proces
 -- to be written--
 
 ## Example analyses
+-- to be written--
+
 
 ## Reference paper
 If you use CutLang in your work, you can cite it using:
-*  CutLang: A Particle Physics Analysis Description Language and Runtime Interpreter,
-*  G. Unel and S.Sekmen,
-*  Computer Physics Communications, volume 233, P215-236, 2018.   
+CutLang: A Particle Physics Analysis Description Language and Runtime Interpreter,
+G. Unel and S.Sekmen,
+Computer Physics Communications, volume 233, P215-236, 2018.   
