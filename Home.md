@@ -30,7 +30,8 @@ A recent dedicated school on CutLang bases analyses can be found here: [indico p
 
 
 ## Example analyses
--- to be written--
+A number of LHC analyses have been converted to ADL format. 
+These ADL files, together with the associated papers have now their own repository:[here](https://github.com/ADL4HEP/ADLLHCanalyses) .
 
 
 ## Reference paper
