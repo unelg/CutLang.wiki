@@ -30,6 +30,13 @@ CutLang is a so-called runtime interpreter, which can directly read and interpre
 which flex
 which bison
 ```
+If these do not exist, please check the availability of lex and yacc:
+```
+which lex
+which yacc
+```
+
+In the extremely unlikely case that these tools do not exist, you would need to install them.
 
 **3. Install CutLang**
 
@@ -42,24 +49,29 @@ To install:
  make
  cd ../runs
 ```
-
 This is the only time you will need to compile CutLang.  
+runs directory in CutLang is where we will do all the running.
 
 **4. Test your CutLang installation**
 
-
-
+Make sure you are still in the `runs` directory in CutLang.
 Get a sample events file:
 ```
-wget ...
+wget http://opendata.atlas.cern/release/samples/MC/mc_105986.ZZ.root
 ```
 
+Run CutLang using one of the basic example ADL files, e.g. `ex1.adl`:
 
-Run CutLang 
+```
+./CLA.sh mc_105986.ZZ.root ATLASOD -i ex1.adl -e 10000
+```
 
-
+You should be seeing a table with some results and an output ROOT file called `histoOut-ex1.root`.
 
 #### Using binder and jupyter notebook interface
 
+Open a browser and simply click here:
+https://mybinder.org/v2/gh/unelg/CutLang/master?urlpath=/lab/tree/binder%2Fexample1.ipynb
 
+After a minute or so of waiting, a jupyter notebook `example1.pynb` will come up.  Execute the cells in the notebook.
 
