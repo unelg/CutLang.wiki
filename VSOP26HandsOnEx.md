@@ -81,7 +81,7 @@ Please familiarize yourself with the menus of binder.  Learn how to navigate bet
 
 ### Introduction to ROOT
 
-Your first run with CutLang should have given a ROOT file with a few histograms in it.  Now we will learn the very basics of looking into that ROOT file and plotting histograms.
+Your first run with CutLang should have given a ROOT file with a few histograms in it.  Now we will learn the very basics of looking into that ROOT file and plotting histograms.  Here is a nice [reference tutorial from Fermilab for ROOT basics](https://www-root.fnal.gov/root/GettingStarted/GS.htm).
 
   * If you have a CutLang installation, you can directly run ROOT macros or scripts on your computer.  
     * For C++ users, the C++ script is here: [runs/plotting/ROOTintroCpp.C](https://github.com/unelg/CutLang/blob/master/runs/plotting/ROOTintroCpp.C)
@@ -100,6 +100,16 @@ Your first run with CutLang should have given a ROOT file with a few histograms 
       python plotting/ROOTintroCpp.py
       ```
   Running either of these will output two pdf files with plots: `hjetpt.pdf` and `hmetjet1pt.pdf`
+
+  One practical thing you can do is to look directly into the ROOT file with a GUI browser.  In the `runs` directory, execute
+  ```
+  root -l histoOut-exHistos.root
+  ```
+  In the ROOT C interpreter prompt, write
+  ```
+  TBrowser b
+  ```
+  This will open up the browser GUI window.  You can click on the file name in the left side menu, and start browsing.  The browser allows you to do many simple operations by mouse clicks.  You can find a nice description of what one can do with the browser [in the relevant section of the Fermilab tutorial](https://www-root.fnal.gov/root/GettingStarted/GS.htm).
 
   * If you are using binder, you will interact with ROOT via jupyter notebooks.  The notebooks can be seen in the left side menu.
     * C++ users: execute ROOTintroCpp.ipynb
