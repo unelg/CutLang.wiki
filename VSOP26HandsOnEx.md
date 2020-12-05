@@ -57,21 +57,52 @@ runs directory in CutLang is where we will do all the running.
 Make sure you are still in the `runs` directory in CutLang.
 Get a sample events file:
 ```
-wget http://opendata.atlas.cern/release/samples/MC/mc_105986.ZZ.root
+wget https://www.dropbox.com/s/zza28peyjy8qgg6/T2tt_700_50.root
 ```
 
-Run CutLang using one of the basic example ADL files, e.g. `ex1.adl`:
+Run CutLang using one of the basic example ADL files, `exHistos.adl`:
 
 ```
-./CLA.sh mc_105986.ZZ.root ATLASOD -i ex1.adl -e 10000
+./CLA.sh T2tt_700_50.root DELPHES -i exHistos.adl
 ```
 
-You should be seeing a table with some results and an output ROOT file called `histoOut-ex1.root`.
+You should be seeing a table with some results and an output ROOT file called `histoOut-exHistos.root`.
+Also, look into `exHistos.adl` to see what simple steps were taken.
 
 #### Using binder and jupyter notebook interface
 
 Open a browser and simply click here:
 https://mybinder.org/v2/gh/unelg/CutLang/master?urlpath=/lab/tree/binder%2Fexample1.ipynb
 
-After a minute or so of waiting, a jupyter notebook `example1.pynb` will come up.  Execute the cells in the notebook.
+which will bring up a binder installation of CutLang.  After a little waiting, a jupyter notebook `example1.pynb` will come up.  It shows how CutLang can be used for analysis.
+Execute the cells in the notebook.
 
+Please familiarize yourself with the menus of binder.  Learn how to navigate between files and notebooks.
+
+### Introduction to ROOT
+
+Your first run with CutLang should have given a ROOT file with a few histograms in it.  Now we will learn the very basics of looking into that ROOT file and plotting histograms.
+
+  * If you have a CutLang installation, you can directly run ROOT macros or scripts on your computer.  
+    * For C++ users, the C++ script is here: [runs/plotting/ROOTintroCpp.C](https://github.com/unelg/CutLang/blob/master/runs/plotting/ROOTintroCpp.C)
+
+      In the runs directory, execute:
+
+      ```
+      root -l plotting/ROOTintroCpp.C
+      ```
+
+    * For Python users, the python script is here: [runs/plotting/ROOTintroPython.py](https://github.com/unelg/CutLang/blob/master/runs/plotting/ROOTintroPython.py)
+
+      In the runs directory, execute:
+
+      ```
+      python plotting/ROOTintroCpp.py
+      ```
+  Running either of these will output two pdf files with plots: `hjetpt.pdf` and `hmetjet1pt.pdf`
+
+  * If you are using binder, you will interact with ROOT via jupyter notebooks.  The notebooks can be seen in the left side menu.
+    * C++ users: execute ROOTintroCpp.ipynb
+    * Python users: execute ROOTintroPython.ipynb
+
+**IMPORTANT:** Please take a very careful look inside these scripts or notebooks and understand the commands used for opening and navigating files and plotting histograms.  You will be making your plots using these commands during the hands-on sessions.
