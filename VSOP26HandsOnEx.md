@@ -116,3 +116,75 @@ Your first run with CutLang should have given a ROOT file with a few histograms 
     * Python users: execute ROOTintroPython.ipynb
 
 **IMPORTANT:** Please take a very careful look inside these scripts or notebooks and understand the commands used for opening and navigating files and plotting histograms.  You will be making your plots using these commands during the hands-on sessions.
+
+### The Z(ee)Z(mumu) exercise
+
+We will look at events having 2 Z bosons where Z bosons decay either to 2 electrons or 2 muons and plot invariant masses.
+We will also see the effect of applying a kinematic selection on electrons and muons.
+
+If you are using CutLang directly, go to the `CutLang/runs` directory.  If you are using binder, go to the `example1.pynb` notebook and execute the first cell that takes you to the `CutLang/runs` directory.
+
+For this exercise, we will use events from ATLAS open data.  Copy the file using
+```
+wget http://opendata.atlas.cern/release/samples/MC/mc_105986.ZZ.root
+``` 
+or, for binder
+```
+!wget http://opendata.atlas.cern/release/samples/MC/mc_105986.ZZ.root
+``` 
+We will work with a mostly-written ADL file. Similarly, copy the ADL file from here:
+```
+https://www.dropbox.com/s/ykf14n40u30f3g9/VSOPZZ.adl
+```
+Complete the assignments in the ADL file and run CutLang. Here is the command to run CutLang:
+```
+./CLA.sh mc_105986.ZZ.root ATLASOD -i VSOPZZ.adl
+```
+Make sure to observe the CutLang text output, which gives the cutflow.
+
+The next task is to make some plots.  For this, we have 3 options:
+  * `runs/plotting/ROOTVSOPZZ.C` or `runs/plotting/ROOTVSOPZZ.py`, within direct installation of CutLang.  Pick whichever you prefer.
+  * The notebook `ROOTVSOPZZ.ipynb` in binder.
+
+### The SUSY exercise
+
+We will implement a simple new physics (SUSY) search. 
+
+The signal and background files are here:
+  * SUSY signal: https://www.dropbox.com/s/zza28peyjy8qgg6/T2tt_700_50.root
+  * ttjets background: `http://opendata.atlas.cern/release/samples/MC/mc_117050.ttbar_lep.root`
+
+The ADL file is here: `https://www.dropbox.com/s/y2vnse0alq6lct8/VSOPSUSY.adl`
+
+Running CutLang for signal:
+```
+./CLA.sh ~/Dropbox/PFBU-2020-ADL-Files/T2tt_700_50.root DELPHES -i VSOPSUSY.adl
+cp histoOut-VSOPSUSY.root histoOut-VSOPSUSY_sg.root
+```
+Running CutLang for background:
+```
+./CLA.sh ~/Downloads/mc_117050.ttbar_lep.root ATLASOD -i VSOPSUSY.adl
+cp histoOut-VSOPSUSY.root histoOut-VSOPSUSY_bg.root
+```
+
+There are two assignments:
+  1. Defining a 0-lepton signal region, and running CutLang over signal and background events to apply the event selection in the signal region.  Then, we will compare the distributions of signal vs. background.
+    * Instructions for defining the signal region are in the ADL file.
+    * The scripts for analyzing the output ROOT files to make signal-background comparison plots are `runs/plotting/ROOTVSOPSUSYsgbg.py`, `runs/plotting/ROOTVSOPSUSYsgbg.C` and `binder/ROOTVSOPSUSYsgbg.ipynb` 
+  2. (Optional) Defining a 1-lepton control region, and comparing the background distributions in the signal region and the control region.
+    * Instructions for defining the control region are in the ADL file.
+    * A prepared script/notebook does not exist for comparing the background distributions in the signal region with background distribution in the control region.  However the `ROOTVSOPSUSYsgbg` script/notebook can be modified to produce such plots.
+
+Running CutLang for signal:
+```
+./CLA.sh ~/Dropbox/PFBU-2020-ADL-Files/T2tt_700_50.root DELPHES -i VSOPSUSY.adl
+cp histoOut-VSOPSUSY.root histoOut-VSOPSUSY_sg.root
+```
+Running CutLang for background:
+```
+./CLA.sh ~/Downloads/mc_117050.ttbar_lep.root ATLASOD -i VSOPSUSY.adl
+cp histoOut-VSOPSUSY.root histoOut-VSOPSUSY_bg.root
+```
+Note that, since we have two processes, i.e. a signal and a background, we must have two files with different names for these.
+
+
