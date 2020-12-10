@@ -140,6 +140,12 @@ Complete the assignments in the ADL file and run CutLang. Here is the command to
 ```
 ./CLA.sh mc_105986.ZZ.root ATLASOD -i VSOPZZ.adl
 ```
+In order to run on a limited number of events: add -e <number of events> to the end of the command, e.g.
+```
+./CLA.sh mc_105986.ZZ.root ATLASOD -i VSOPZZ.adl -e 10000
+```
+(Note that binder crashes with many events due to memory issues, so you can only run with limited events there)
+
 Make sure to observe the CutLang text output, which gives the cutflow.
 
 The next task is to make some plots.  For this, we have 3 options:
