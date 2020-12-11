@@ -164,14 +164,15 @@ The ADL file is here: `https://www.dropbox.com/s/y2vnse0alq6lct8/VSOPSUSY.adl`
 
 Running CutLang for signal:
 ```
-./CLA.sh ~/Dropbox/PFBU-2020-ADL-Files/T2tt_700_50.root DELPHES -i VSOPSUSY.adl
+./CLA.sh T2tt_700_50.root DELPHES -i VSOPSUSY.adl
 cp histoOut-VSOPSUSY.root histoOut-VSOPSUSY_sg.root
 ```
 Running CutLang for background:
 ```
-./CLA.sh ~/Downloads/mc_117050.ttbar_lep.root ATLASOD -i VSOPSUSY.adl
+./CLA.sh mc_117050.ttbar_lep.root ATLASOD -i VSOPSUSY.adl
 cp histoOut-VSOPSUSY.root histoOut-VSOPSUSY_bg.root
 ```
+Note that, since we have two processes, i.e. a signal and a background, we must have two files with different names for these.
 
 There are two assignments:
   1. Defining a 0-lepton signal region, and running CutLang over signal and background events to apply the event selection in the signal region.  Then, we will compare the distributions of signal vs. background.
@@ -181,16 +182,5 @@ There are two assignments:
     * Instructions for defining the control region are in the ADL file.
     * A prepared script/notebook does not exist for comparing the background distributions in the signal region with background distribution in the control region.  However the `ROOTVSOPSUSYsgbg` script/notebook can be modified to produce such plots.
 
-Running CutLang for signal:
-```
-./CLA.sh ~/Dropbox/PFBU-2020-ADL-Files/T2tt_700_50.root DELPHES -i VSOPSUSY.adl
-cp histoOut-VSOPSUSY.root histoOut-VSOPSUSY_sg.root
-```
-Running CutLang for background:
-```
-./CLA.sh ~/Downloads/mc_117050.ttbar_lep.root ATLASOD -i VSOPSUSY.adl
-cp histoOut-VSOPSUSY.root histoOut-VSOPSUSY_bg.root
-```
-Note that, since we have two processes, i.e. a signal and a background, we must have two files with different names for these.
 
 
